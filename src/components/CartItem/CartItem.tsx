@@ -2,18 +2,18 @@ import styles from "./CartItem.module.css";
 import { useCartContext } from "../../context/CartContext";
 import ProductQuantity from "../ProductQuantity/ProductQuantity";
 interface ICartItem {
-  id:number;
+  id: number;
   title: string;
-  price:number;
-  img:string;
-  quantity:number;
-
+  price: number;
+  img: string;
+  quantity: number;
 }
-const CartItem:React.FC<ICartItem>= ({id, title,price, img, quantity}) => {
-  const { removeCartItem } = useCartContext();
-  const { updateCartItem } = useCartContext(); 
+const CartItem: React.FC<ICartItem> = ({ id, title, price, img, quantity }) => {
+  console.log("dentro de cartItem" + quantity);
+  const { removeCartItem, setCartItemQuantity } = useCartContext();
+
   const handleQuantityChange = (newQuantity: number) => {
-    updateCartItem(id, newQuantity); 
+     setCartItemQuantity(id, newQuantity);
   };
   const handleRemove = () => {
     removeCartItem(id);
@@ -33,7 +33,11 @@ const CartItem:React.FC<ICartItem>= ({id, title,price, img, quantity}) => {
       </div>
 
       <div className={styles["cart__quantity"]}>
-        <ProductQuantity quantity={quantity} onQuantityChange={handleQuantityChange} isQuantityButtonCart={true} />
+        <ProductQuantity
+          quantity={quantity}
+          onQuantityChange={handleQuantityChange}
+          isQuantityButtonCart={true}
+        />
       </div>
 
       <button className={styles["cart__delete"]} onClick={handleRemove}>Eliminar</button>

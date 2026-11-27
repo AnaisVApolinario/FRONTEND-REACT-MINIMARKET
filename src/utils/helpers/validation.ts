@@ -17,7 +17,7 @@ export const validateAddressReference= (value: string): string => {
 };
 
 export const validateUsername = (value: string): string => {
-  return value.trim().length >=3 ? '' : 'Debe ingresar un correo electrónico válido.';
+  return value.trim().length >= 3 ? '' : 'El usuario debe tener al menos 3 caracteres.';
 };
 export const validateEmail = (value: string): string => {
   const emailPattern = /^[a-zA-Z0-9_+&*-]+(?:\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,7}$/;

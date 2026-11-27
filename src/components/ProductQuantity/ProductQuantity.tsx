@@ -9,8 +9,10 @@ interface ProductQuantityProps {
 
 const ProductQuantity: React.FC<ProductQuantityProps> = ({quantity, onQuantityChange, isQuantityButtonCart=false}) => {
 
-
+  console.log("lo que se agrego" + quantity)
+  console.log(onQuantityChange)
   const increase = () => onQuantityChange(quantity + 1); 
+  console.log("incremento dentro de card" + increase)
   const decrease = () => {
     if (quantity > 1) onQuantityChange(quantity - 1); 
   };

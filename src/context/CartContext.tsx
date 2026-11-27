@@ -7,6 +7,7 @@ import { CartReducer } from "./CartReducer";
 interface CartContextType {
   cartItems: CartItem[];
   updateCartItem: (id: number, quantity: number, img?: string, title?: string, price?: number) => void; 
+  setCartItemQuantity: (id: number, quantity: number) => void;
   removeCartItem: (id: number) => void; 
   getCartQuantity: () => number; 
   getCartTotal: () => number; 
@@ -29,6 +30,12 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         img, title, price },
     })
   };
+  const setCartItemQuantity = (id: number, quantity: number) => {
+  dispatch({
+    type: CartActionType.UPDATE_CART_ITEM,
+    payload: { id, quantity },
+  });
+};
   
   const removeCartItem = (id:number)=>{
     dispatch({
@@ -51,7 +58,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return (
-    <CartContext.Provider value={{ cartItems, updateCartItem,removeCartItem, clearCart, getCartQuantity, getCartTotal}}>
+    <CartContext.Provider value={{ cartItems, updateCartItem, setCartItemQuantity,removeCartItem, clearCart, getCartQuantity, getCartTotal}}>
       {children}
     </CartContext.Provider>
   );

@@ -1,4 +1,4 @@
-import styles from "./header.module.css";
+import styles from "./Header.module.css";
 import Nav from "../Nav/Nav";
 import Icon  from "../Icon/Icon";
 import HeaderRightIcons from "../HeaderRightIcons/HeaderRightIcons";

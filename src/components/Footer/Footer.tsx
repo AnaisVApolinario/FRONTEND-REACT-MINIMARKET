@@ -25,7 +25,7 @@ const Footer= () => {
         <p className={styles['footer__description']}>
           Recibe actualizaciones, accede a ofertas exclusivas y más.
         </p>
-        <div className={styles['footer__newsletterInput']}>
+        <div className={styles['footer__newsletter-input']}>
           <input
             className={styles['footer__input']}
             type="email"

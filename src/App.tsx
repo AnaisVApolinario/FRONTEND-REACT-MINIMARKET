@@ -8,7 +8,6 @@ import withAuth from "./HOC/withAuth";
 import Home from "./pages/Home/HomePage";
 import Form from "./pages/Envio/EnvioPage";
 import Cart from "./pages/Cart/CartPage";
-
 const HomeWithAuth = withAuth(Home);
 const FormWithAuth = withAuth(Form);
 const CartWithAuth = withAuth(Cart);
