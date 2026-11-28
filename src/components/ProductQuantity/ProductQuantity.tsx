@@ -8,17 +8,13 @@ interface ProductQuantityProps {
 }
 
 const ProductQuantity: React.FC<ProductQuantityProps> = ({quantity, onQuantityChange, isQuantityButtonCart=false}) => {
-
-  console.log("lo que se agrego" + quantity)
-  console.log(onQuantityChange)
   const increase = () => onQuantityChange(quantity + 1); 
-  console.log("incremento dentro de card" + increase)
   const decrease = () => {
     if (quantity > 1) onQuantityChange(quantity - 1); 
   };
   return (
     <div className={isQuantityButtonCart? styles['new-quantity__button']:styles.product__quantity}>
-      <CounterButton type={"decrement"} onClick={decrease} />
+      <CounterButton type={"decrement"} onClick={decrease} disabled={quantity <= 1} />
       <p className={isQuantityButtonCart? styles['new-quantity__value']:styles["product__quantity-value"]}>{quantity}</p>
       <CounterButton type={"increment"} onClick={increase} />
     </div>

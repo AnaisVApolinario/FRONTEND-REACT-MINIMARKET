@@ -16,7 +16,7 @@ const ProductList = () => {
   }
 
   return (
-    <section className={styles["products"]}>
+     <section id="productos" className={styles["products"]}>
       {filteredProducts.map((product) => (
         <Card
           key={product.id}

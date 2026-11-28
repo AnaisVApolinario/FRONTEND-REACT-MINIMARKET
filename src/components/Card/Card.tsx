@@ -21,11 +21,9 @@ const Card: React.FC<IProduct> = ({
 }) => {
   const { updateCartItem } = useCartContext()
   const [quantity, setQuantity] = useState(1); 
-  console.log("deberia ser 0" + quantity);
   
   const handleAddToCart = () => {
     if(quantity>0){
-      console.log("dentro del add" + quantity);
       
       updateCartItem(id, quantity, img, title, price);
       setQuantity(1);

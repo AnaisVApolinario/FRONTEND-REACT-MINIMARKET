@@ -3,17 +3,22 @@ import { useCartContext } from '../../context/CartContext'
 import styles from './ResumenM.module.css'
 import { ModuleRoutes } from '../../router/routes';
 
+const COSTO_ENVIO = 10;
+
 const ResumenM = () => {
   const {getCartTotal}= useCartContext();
   const navigate = useNavigate();
+  const cartSubTotal = getCartTotal();
+  const hasItems = cartSubTotal > 0;
+  const envio = hasItems ? COSTO_ENVIO : 0;
+  const cartTotal = cartSubTotal + envio;
+
   const handleNextPage = () => {
-    if(getCartTotal()){
+     if (hasItems) {
       navigate(ModuleRoutes.FORM);
     }
   }
-  const cartSubTotal = getCartTotal();
-  const COSTO_ENVIO: number = 10;
-  const cartTotal: number= getCartTotal() + COSTO_ENVIO;
+ 
   return (
    <>
       <h2 className={styles["cart__subtitle"]}>Total del Carrito</h2>
@@ -21,12 +26,14 @@ const ResumenM = () => {
             Subtotal: <span>$ {cartSubTotal.toFixed(2)}</span>
           </p>
           <p className={styles["cart__line"]}>
-            Envío: <span>$ {COSTO_ENVIO}</span>
+            Envío: <span>$ {envio.toFixed(2)}</span>
           </p>
           <p className={styles["cart__total"]}>
             Total: <span>$ {cartTotal.toFixed(2)}</span>
           </p>
-          <button className={styles["cart__button-buy"]} onClick={handleNextPage}>
+          <button className={styles["cart__button-buy"]} 
+          onClick={handleNextPage}  
+          disabled={!hasItems}>
             Finalizar Compra
           </button>
    </>

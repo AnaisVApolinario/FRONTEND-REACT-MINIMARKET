@@ -4,6 +4,7 @@ import Icon from "../Icon/Icon";
 import useIsDesktop from "../../hooks/useIsDesktop";
 import { IconName } from "../../domain/IconName";
 import { useVisibilityContext } from "../../context/VisibilityContext";
+import { useCartContext } from "../../context/CartContext";
 import { useSearchContext } from "@/context/searchContext";
 import { useCategoryContext } from "@/context/CategoryContext";
 import { useFetchProducts } from "@/hooks/useFetchProducts";
@@ -21,6 +22,7 @@ const Nav: React.FC<INav> = ({ isMenuActive }) => {
   const { products } = useFetchProducts();
   const newProducts = useFilteredProducts(products);
   const navigate = useNavigate();
+  const { clearCart } = useCartContext();
   const firstname = sessionStorage.getItem("firstname");
   const handleHomeClick = () => {
     setSearchQuery("");

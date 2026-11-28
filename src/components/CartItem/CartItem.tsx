@@ -9,7 +9,6 @@ interface ICartItem {
   quantity: number;
 }
 const CartItem: React.FC<ICartItem> = ({ id, title, price, img, quantity }) => {
-  console.log("dentro de cartItem" + quantity);
   const { removeCartItem, setCartItemQuantity } = useCartContext();
 
   const handleQuantityChange = (newQuantity: number) => {

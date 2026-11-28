@@ -1,11 +1,21 @@
 
 .product__quantity-button {
-  background-color: var(--primary-color); 
+  background-color: var(--primary-color);
   color: var(--bg-color);
   border: none;
-  border-radius: 50%; 
-  width: 30px;
-  height: 30px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
   font-size: 18px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.product__quantity-button:hover:not(:disabled) {
+  background-color: var(--second-color);
+}
+
+.product__quantity-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }

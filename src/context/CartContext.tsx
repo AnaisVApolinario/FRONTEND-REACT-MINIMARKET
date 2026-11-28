@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useContext, useReducer } from "react";
+import { createContext, ReactNode, useContext, useEffect, useReducer } from "react";
 import { CartActionType, CartItem } from "../domain/cartActionType";
 import { CartReducer } from "./CartReducer";
 
@@ -15,11 +15,28 @@ interface CartContextType {
 }
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+const CART_STORAGE_KEY = "cartItems";
+
+const loadCart = (): CartItem[] => {
+  try {
+    const stored = sessionStorage.getItem(CART_STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
+};
+
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   
-  const initialCartState: CartItem[] = [];
+   const [cartItems, dispatch] = useReducer(CartReducer, [], loadCart);
 
- const [cartItems, dispatch] = useReducer(CartReducer, initialCartState);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+    } catch {
+      // si el navegador bloquea el almacenamiento, el carrito sigue funcionando en memoria
+    }
+  }, [cartItems]);
 
   const updateCartItem = (id: number, quantity: number, img?: string, title?: string, price?: number) => {
     const existingItem = cartItems.find(item => item.id === id);

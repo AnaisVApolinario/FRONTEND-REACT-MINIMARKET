@@ -17,4 +17,26 @@
   --grey-color: #777777;
   --box-shadow: 0 0 16px 1px rgb(14 52 54  /15%);
   --icon: 1.5rem;
+  --page-max: 1200px;
+  --page-gutter: max(1rem, calc((100% - var(--page-max)) / 2));
+}
+body {
+  color: var(--text-color);
+  background: var(--bg-color);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--second-color);
+  outline-offset: 2px;
 }
