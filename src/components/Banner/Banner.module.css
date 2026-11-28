@@ -4,7 +4,11 @@
   align-items: center;
   gap: 1rem;
   padding: 1.5rem var(--page-gutter);
-  background-color: var(--second-color);
+  background-color: var(--primary-color);
+  background-image:
+    radial-gradient(circle at 88% 15%, rgba(255, 77, 148, 0.35), transparent 45%),
+    radial-gradient(circle at 8% 95%, rgba(139, 92, 246, 0.4), transparent 50%),
+    linear-gradient(135deg, #1b2150 0%, #3a3f94 100%);
   text-align: center;
 }
 
@@ -30,8 +34,8 @@
   margin-top: 1rem;
   padding: 0.7rem 1.5rem;
   border-radius: 999px;
-  background: var(--bg-color);
-  color: var(--primary-color);
+  background: linear-gradient(90deg, var(--second-color), #e0306e);
+  color: var(--bg-color);
   font-size: 0.95rem;
   font-weight: 600;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
