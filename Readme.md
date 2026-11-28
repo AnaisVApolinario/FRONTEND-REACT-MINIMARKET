@@ -1,62 +1,111 @@
-# Proyecto TAM - Minimarket
+# 🛒 TAM - Minimarket
 
-## 🌟 Descripción del Proyecto
+**TAM** ("Todo A La Mano") es un minimarket en línea hecho con React y TypeScript. Permite iniciar sesión, explorar productos por categoría, buscarlos, armar un carrito de compras y completar un formulario de envío.
 
-**TAM** es un minimarket en línea que ofrece una amplia gama de productos de consumo diario. El nombre "TAM" proviene de las iniciales de "Todo A La Mano", reflejando la idea de que los productos están siempre disponibles para el cliente.
+## ✨ Funcionalidades
 
-##  🔨 Herramientas y Tecnologías Utilizadas
+- **Inicio de sesión** con validación de campos y rutas protegidas (inicio, carrito y envío requieren sesión).
+- **Catálogo de productos** con filtro por categoría y buscador.
+- **Carrito de compras**: agregar productos, aumentar o disminuir la cantidad de uno en uno y eliminar. El carrito se conserva al recargar la página y se vacía al cerrar sesión.
+- **Resumen de compra** con subtotal, costo de envío y total.
+- **Formulario de envío** con selección de distrito.
+- **Diseño responsivo** para celular, tablet y escritorio.
 
-- **HTML5**: Estructura de la página.
-- **CSS3**: Estilización con enfoque en diseño responsivo.
-- **Flexbox** y **Grid Layout**: Técnicas de diseño utilizadas para la organización y disposición de los elementos en la página.
-- **Typescript**: Para añadir tipado estático y mejorar la mantenibilidad del código JavaScript.
+## 🔑 Usuario de prueba
 
-## 📁 Estructura de Carpetas
-La estructura de carpetas del proyecto es la siguiente:
-### `/src/__mocks__`
-Contiene datos simulados que se pueden usar para pruebas o desarrollo sin depender de una API real.
-- `distritos.json`: Archivo JSON que contiene información de ejemplo sobre distritos.
-### `/src/components`
-Contiene los componentes reutilizables que forman la interfaz de usuario.
+El login usa la API pública [DummyJSON](https://dummyjson.com), por lo que solo funcionan los usuarios que existen allí. Puedes ingresar con:
 
-- `Banner`: Componente de banner para mostrar mensajes importantes.
-- `Card`: Componente para mostrar productos de forma individual.
-- `CartProducts`: Componente para mostrar los productos dentro del carrito de compras.
-- `Footer`: Componente para el pie de página de la aplicación.
-- `FormEnvio`: Componente para el formulario de envío.
-- `Header`: Componente para el encabezado de la aplicación.
-- `HeaderRightIcons`: Componente para mostrar los íconos en el lado derecho del encabezado.
-- `Nav`: Componente de navegación para acceder a diferentes secciones.
-- `ProductList`: Componente que muestra la lista de productos.
-- `ProductQuantity`: Componente contiene los botones de disminuir y aumentar la cantidad de productos.
+| Usuario  | Clave        |
+| -------- | ------------ |
+| `emilys` | `emilyspass` |
 
-### `/src/context`
-Contiene el estado global de la aplicación, donde se gestionan los datos compartidos entre componentes.
+Más usuarios en <https://dummyjson.com/users> (cada uno trae su `username` y `password`).
+El usuario debe tener al menos 3 caracteres y la clave al menos 8.
 
-### `/src/domain`
-Contiene la lógica relacionada con el dominio de la aplicación. Aquí encontrarás interfaces como
-- `IProducts.ts` para definir la estructura de los datos de los productos.
+## 🔨 Tecnologías
 
-### `/src/hooks`
-Contiene los hooks personalizados que gestionan el estado y las interacciones de la aplicación.
-- `useDistritos.tsx`: Hook para manejar distritos.
-- `useIsDesktop.tsx`: Hook para detectar si el dispositivo es de escritorio.
+- **React 18** + **TypeScript**
+- **Vite** como herramienta de desarrollo y build
+- **React Router 7** para la navegación
+- **Context API + useReducer** para el estado global (carrito, categorías, búsqueda, visibilidad)
+- **CSS Modules** con Flexbox y Grid
+- **Jest** + **Testing Library** para las pruebas
+- API de [DummyJSON](https://dummyjson.com) para productos, categorías y autenticación
 
-### `/src/pages`
-Contiene las páginas principales del proyecto.
-- `Cart`: Página del carrito de compras.
-- `Envio`: Página de envío.
-- `Home`: Página principal de la aplicación.
-- `NotFound`: Página de error 404.
+## 🚀 Cómo ejecutar el proyecto
 
-### `/src/proxy`
-Contiene la configuración relacionada con la API.
-- `apiService.ts`: Servicio para manejar las solicitudes a la API.
+Requisitos: **Node.js 18 o superior** y npm.
 
-### `/src/utils`
-Contiene utilidades reutilizables que ayudan a organizar el código y reducir redundancias.
-- `/components`: Funciones auxiliares relacionadas con componentes.
-- `/helpers`: Funciones de validacion de input que pueden ser usadas en diferentes partes de la aplicación.
-- `/layout`: Componentes que definen la estructura general de la aplicación como el `Header` y `Footer`, junto con un `Outlet` para renderizar contenido dinámico.
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/AnaisVApolinario/FRONTEND-REACT-MINIMARKET.git
+cd FRONTEND-REACT-MINIMARKET
 
+# 2. Instalar dependencias
+npm install
 
+# 3. Iniciar el servidor de desarrollo
+npm run dev
+```
+
+Abre la dirección que muestra la terminal (normalmente <http://localhost:5173>) e inicia sesión con el usuario de prueba.
+
+### Scripts disponibles
+
+| Comando            | Descripción                                   |
+| ------------------ | --------------------------------------------- |
+| `npm run dev`      | Inicia el servidor de desarrollo              |
+| `npm run build`    | Genera la versión de producción en `dist/`    |
+| `npm run preview`  | Previsualiza la versión de producción         |
+| `npm run lint`     | Revisa el código con ESLint                   |
+| `npm test`         | Ejecuta las pruebas                           |
+| `npm run coverage` | Ejecuta las pruebas con reporte de cobertura  |
+
+## 🗺️ Rutas
+
+| Ruta         | Página                | Requiere sesión |
+| ------------ | --------------------- | --------------- |
+| `/login`     | Inicio de sesión      | No              |
+| `/`          | Inicio y productos    | Sí              |
+| `/cart`      | Carrito de compras    | Sí              |
+| `/cart/form` | Formulario de envío   | Sí              |
+| `*`          | Página 404            | No              |
+
+## 📁 Estructura de carpetas
+
+```
+src/
+├── __mocks__/   # Datos simulados (distritos.json)
+├── assets/      # Imágenes y recursos
+├── components/  # Componentes reutilizables de la interfaz
+├── context/     # Estado global (carrito, categorías, búsqueda, visibilidad)
+├── domain/      # Tipos, enums e interfaces (IProducts, loginType, etc.)
+├── hooks/       # Hooks personalizados
+├── HOC/         # withAuth: protege las rutas que requieren sesión
+├── pages/       # Páginas: Home, Cart, Envio, Login, NotFound
+├── proxy/       # apiService: llamadas a la API
+├── router/      # Definición de rutas
+└── utils/       # Validaciones y layout general (Header, Footer y Outlet)
+```
+
+### Componentes principales
+
+- `Header`, `Nav`, `HeaderRightIcons`, `SearchBox`: encabezado, navegación y buscador.
+- `Banner`: portada con el mensaje principal.
+- `ProductList`, `Card`, `ProductQuantity`, `CounterButton`: catálogo y selección de cantidad.
+- `CartProducts`, `CartItem`, `resumenM`: carrito y resumen de compra.
+- `FormEnvio`, `DropdownList`: formulario de envío con distritos.
+- `Login`, `ForgotPassword`, `Alert`, `Input`: autenticación y avisos.
+- `Footer`, `Loader`, `Logo`, `Icon`, `Button`: elementos de apoyo.
+
+### Hooks personalizados
+
+- `useFetchProducts` / `useFetchCategories`: obtienen los datos de la API.
+- `useFilteredProducts`: aplica categoría y búsqueda.
+- `useForm`: manejo y validación de formularios.
+- `useDistrict`: carga los distritos para el envío.
+- `useIsDesktop`, `useMenuToggle`, `useIconEventHandle`: comportamiento del encabezado y del menú.
+
+### Autor
+
+Desarrollado por **Anais Valverde**

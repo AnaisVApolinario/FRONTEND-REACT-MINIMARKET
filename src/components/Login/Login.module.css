@@ -1,16 +1,50 @@
 .login {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   min-height: 100vh;
-  background: var(--second-color);
+  background-color: #0a0f2c;
+  background-image: radial-gradient(
+    circle 140px at 70% 78%,
+    rgba(255, 77, 148, 0.55),
+    rgba(139, 92, 246, 0.45) 60%,
+    transparent 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.login::before,
+.login::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(45vw, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #8b5cf6 0%, #ff4d94 65%);
+  filter: blur(40px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.login::before {
+  top: -10%;
+  right: -6%;
+}
+.login::after {
+  bottom: -14%;
+  left: -8%;
+}
 .login__container {
+  position: relative;
+  z-index: 1;
   width: 90%;
   max-width: 1000px;
-  background-color: rgba(0, 0, 0, 0.5);
-  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
